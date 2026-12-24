@@ -1,3 +1,13 @@
+#Test 1 : ##double inscription
+
+`ERROR 1062 (23000): Duplicate entry '2-1' for key 'enrollments.user_id'`
+--L'apprenant 2 est déjà inscrit au cours 1. La contrainte UNIQUE (user_id, course_id) refuse une deuxième inscription.
+
+#Test 2 : ##progression à 120
+
+`ERROR 3819 (HY000): Check constraint 'enrollments_chk_1' is violated.`
+--La contrainte CHECK (progression BETWEEN 0 AND 100) refuse toute valeur en dehors de 0 à 100.
+
 # Commandes Docker Compose et MySQL — SkillNest V2
 
 ## Docker Compose
