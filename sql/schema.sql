@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS courses (
     langue VARCHAR(100) DEFAULT 'fr' CHECK (langue IN ('fr','ar','en')),
     heures INT DEFAULT 0 CHECK (heures >= 0),
     categories_id INT NOT NULL,
+    inscrits int not null default 0 check (inscrits>=0),
     prix DECIMAL(10,2) NOT NULL DEFAULT 0 CHECK (prix >= 0),
     note DECIMAL(2,1) NULL CHECK (note BETWEEN 0 AND 5),
     etat VARCHAR(20) NOT NULL DEFAULT 'brouillon' CHECK (etat IN ('brouillon','publie')),
