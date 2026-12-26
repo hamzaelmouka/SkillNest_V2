@@ -1,17 +1,31 @@
 <?php
+session_start();
 require "config";
-$req=$pdo->query("SELECT * FROM courses");
-$cours=$req->fetchAll();
-// foreach($cours as $user){
-//     echo $user["titre"];
-// }
-// $_GET['search'];
-// echo "GET: ";
-// print_r($_GET);
-// if($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET["serch"])){
-//     $req=$pdo->query("SELECT * FROM courses WHERE titre= $_GET["serch"] ");
-//     $cours=$req->fetchAll();
-// }
+    $req = $pdo->query("SELECT * FROM categories");
+    $categories = $req->fetchAll(PDO::FETCH_ASSOC);
+
+if (isset($_GET['categorie']) && $_GET['categorie'] != '') {
+
+    $req = $pdo->prepare(
+        "SELECT * FROM courses
+         WHERE etat = 'publie'
+         AND categories_id = :categorie"
+    );
+
+    $req->execute([
+        'categorie' => $_GET['categorie']
+    ]);
+
+} else {
+
+    $req = $pdo->prepare(
+        "SELECT * FROM courses WHERE etat = 'publie'"
+    );
+
+    $req->execute();
+}
+
+$cours = $req->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -28,30 +42,34 @@ $cours=$req->fetchAll();
     <!-- Navbar -->
     <header>
         <div class="logo">SkillNest</div>
-
         <nav>
-            <a href="#">Accueil</a>
+            <a href="index.php">Accueil</a>
             <a href="#courses">Cours</a>
-            <a href="#">Connexion</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <span>Bonjour <?= htmlspecialchars($_SESSION['nom'] ?? '') ?></span>
+                <a href="deconnexion.php">Déconnexion</a>
+            <?php else: ?>
+                <a href="inscription.php">Inscription</a>
+                <a href="connexion.php">Connexion</a>
+            <?php endif; ?>
         </nav>
     </header>
-
-    <!-- Hero -->
     <section class="hero">
         <h1>Apprenez de nouvelles compétences</h1>
-
         <p>
             Découvrez nos formations et développez vos compétences.
         </p>
-    <form method="GET">
-        <input
-            type="text"
-            name="serch"
-            class="search"
-            placeholder="Rechercher un cours..."
-        >
-        <button type="submit">Rechercher</button>
-    </form>
+        <form method="GET">
+            <select name="categorie">
+                <option value="">Toutes les catégories</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= $cat['id'] ?>">
+                        <?= htmlspecialchars($cat['nom']) ?>
+                    </option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="submit">Filtrer</button>
+        </form>
     </section>
 
     <!-- Courses -->
@@ -82,7 +100,9 @@ $cours=$req->fetchAll();
                     } ?>
                     </div>
 
-                    <a href="#" class="btn">Voir le cours</a>
+                    <a href="details.php?id=<?= $cour['id'] ?>" class="btn">
+                        Voir le cours
+                    </a>
                 </div>
             </div>
             <?php } ?>
