@@ -1,0 +1,43 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #f8fafc; color: #1e1b2e; line-height: 1.6; }
+
+/* Navbar */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; padding: 18px 8%;
+    background: white; border-bottom: 1px solid #e2e8f0;
+    position: sticky; top: 0; z-index: 10;
+}
+.logo { font-size: 25px; font-weight: 800; color: #4f46e5; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+nav a { text-decoration: none; color: #1e1b2e; font-weight: 500; }
+nav a:hover { color: #4f46e5; }
+nav span { color: #64748b; }
+
+/* Hero */
+.hero { text-align: center; padding: 70px 8%; color: white; background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+.hero h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 10px; }
+.hero p { opacity: 0.9; margin-bottom: 28px; }
+.hero form { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.hero select, .hero button { padding: 12px 18px; border: none; border-radius: 8px; font: inherit; }
+.hero select { min-width: 260px; }
+.hero button { background: #1e1b2e; color: white; font-weight: 600; cursor: pointer; }
+
+/* Cours */
+.courses { padding: 50px 8%; }
+.courses h2 { font-size: 28px; margin-bottom: 25px; }
+.course-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 26px; }
+.card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; transition: 0.2s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(30, 27, 46, 0.12); }
+.card-image { height: 130px; display: flex; justify-content: center; align-items: center; font-size: 46px; background: linear-gradient(135deg, #eef2ff, #ddd6fe); }
+.card-content { padding: 20px; }
+.card-content h3 { font-size: 19px; margin-bottom: 8px; }
+.card-content p { font-size: 14px; color: #64748b; }
+.price { font-size: 20px; font-weight: 700; color: #4f46e5; margin: 14px 0; }
+.btn { display: inline-block; padding: 10px 20px; background: #4f46e5; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; }
+.btn:hover { background: #3730a3; }
+.btnn {
+    display: inline-block; padding: 10px 20px; background: #198358;; color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 14px 0;
+}
+/* Footer */
+footer { background: #1e1b2e; color: #cbd5e1; text-align: center; padding: 24px; }
