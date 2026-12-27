@@ -1,5 +1,6 @@
 USE skillnest;
-SET @hash = '$2a$10$GMbh.7k3QihznxBwC330tu6Z6Qzl6aD1crD9vJtlknKXP.G2.VbdK';
+SET @admin = '$2y$10$ii5Dj2q2ytbVtY63mdDX8O7qQiCFxuR2SXScvrgN3k9Wwvx/INpQ2';
+SET @apprenant = '$2y$10$NtvEBQfievu0iRDJsQnflu23raQ26/9RHEfe1k6yUrclkesqoS7ra';
 
 INSERT INTO categories (nom, description)
 VALUES
@@ -65,18 +66,18 @@ VALUES
 
 
 
-INSERT INTO users ( nom, email, password_hash, role) VALUES
-( 'Admin SkillNest', 'admin@skillnest.ma',@hash , 'admin');
+INSERT INTO users (nom, email, password_hash, role) VALUES
+('Admin SkillNest', 'admin@skillnest.ma', @admin, 'admin');
 
-INSERT INTO users ( nom, email, password_hash) VALUES
-( 'Yassine Amrani', 'yassine@skillnest.ma', @hash),
-( 'Salma Bennani',  'salma@skillnest.ma',   @hash),
-( 'Omar Tazi',      'omar@skillnest.ma',    @hash),
-( 'Imane Alaoui',   'imane@skillnest.ma',   @hash),
-( 'Mehdi Chraibi',  'mehdi@skillnest.ma',   @hash),
-( 'Sara Idrissi',   'sara@skillnest.ma',    @hash),
-( 'Hamza Berrada',  'hamza@skillnest.ma',   @hash),
-( 'Nadia Fassi',    'nadia@skillnest.ma',   @hash);
+INSERT INTO users (nom, email, password_hash) VALUES
+('Yassine Amrani', 'yassine@skillnest.ma', @apprenant),
+('Salma Bennani',  'salma@skillnest.ma',   @apprenant),
+('Omar Tazi',      'omar@skillnest.ma',    @apprenant),
+('Imane Alaoui',   'imane@skillnest.ma',   @apprenant),
+('Mehdi Chraibi',  'mehdi@skillnest.ma',   @apprenant),
+('Sara Idrissi',   'sara@skillnest.ma',    @apprenant),
+('Hamza Berrada',  'hamza@skillnest.ma',   @apprenant),
+('Nadia Fassi',    'nadia@skillnest.ma',   @apprenant);
 
 INSERT INTO lessons (course_id, titre, position, duration_minutes) VALUES
 (1,'Introduction',1,10), (1,'Notions de base',2,25), (1,'Exercice pratique',3,40),

@@ -49,3 +49,43 @@
 - **docker compose logs db** : permet de détecter les erreurs pendant l'exécution de `schema.sql`.
 - **ERROR 1064** : indique généralement une erreur de syntaxe SQL.
 - **ready for connections** : confirme que le serveur MySQL est prêt à recevoir des connexions.
+
+## Fichiers et connexion
+
+- **require** : inclut un autre fichier PHP.
+- **new PDO()** : ouvre la connexion entre PHP et MySQL.
+- **try / catch** : essaie le code et attrape les erreurs.
+- **PDOException** : erreur venant de la base de données.
+
+## Requêtes avec PDO
+
+- **query()** : exécute une requête sans valeur de l'utilisateur.
+- **prepare()** : prépare une requête avec des paramètres comme `:id`.
+- **execute()** : donne les valeurs et exécute la requête.
+- **fetch()** : récupère une seule ligne.
+- **fetchAll()** : récupère toutes les lignes.
+
+## Formulaires
+
+- **$_GET** : lit les valeurs dans l'adresse.
+- **$_POST** : lit les valeurs envoyées par un formulaire.
+- **$_SERVER['REQUEST_METHOD']** : indique si la méthode est GET ou POST.
+- **isset()** : vérifie qu'une variable existe.
+- **empty()** : vérifie qu'une variable est vide.
+- **trim()** : enlève les espaces au début et à la fin.
+- **filter_var()** : vérifie le format de l'email.
+
+## Sécurité
+
+- **password_hash()** : transforme le mot de passe en hachage.
+- **password_verify()** : compare le mot de passe avec le hachage.
+- **htmlspecialchars()** : protège contre l'injection de HTML (XSS).
+- **prepare() + execute()** : protègent contre l'injection SQL.
+
+## Session et redirection
+
+- **session_start()** : ouvre la session.
+- **$_SESSION** : garde les informations de l'utilisateur connecté.
+- **session_destroy()** : supprime la session (déconnexion).
+- **header('Location: ...')** : redirige vers une autre page.
+- **exit** : arrête le code après la redirection.
