@@ -1,5 +1,5 @@
-
 <?php
+session_start();
 require "config";
 
 // 1. Vérifier si l'ID existe dans l'URL
@@ -47,9 +47,15 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 
         <nav>
             <a href="index.php">Accueil</a>
-            <a href="index.php#courses">Cours</a>
-            <a href="inscription.php">Inscription</a>
-            <a href="connexion.php">Connexion</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <span>Bonjour <?= htmlspecialchars($_SESSION['nom'] ?? '') ?></span>
+                <a href="me_cours.php">Me Cours</a>
+                <a href="deconnexion.php">Déconnexion</a>
+            <?php else: ?>
+                <a href="#courses">Cours</a>
+                <a href="inscription.php">Inscription</a>
+                <a href="connexion.php">Connexion</a>
+            <?php endif; ?>
         </nav>
     </header>
 
@@ -114,7 +120,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             <p>Ce cours n'existe pas ou n'est pas publié.</p>
         <?php endif; ?>
         <a href="index.php" class="btn">
-            Retour au catalogue
+            Retour au cours
         </a>
     </section>
     <!-- Footer -->

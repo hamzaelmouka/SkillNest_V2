@@ -47,7 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <nav>
             <a href="index.php">Accueil</a>
             <a href="#courses">Cours</a>
-                <a href="connexion.php">Connexion</a>
+            <a href="inscription.php" class="active">Inscription</a>
+            <a href="connexion.php">Connexion</a>
         </nav>
     </header>
     <section class="auth">

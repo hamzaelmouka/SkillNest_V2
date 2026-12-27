@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $requete = $pdo->prepare("SELECT * FROM users WHERE email = :email");
     $requete->execute(['email' => $email]);
     $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
-
     // Vérifier le mot de passe
     if ($utilisateur && password_verify($motDePasse, $utilisateur['password_hash'])) {
         $_SESSION['user_id'] = $utilisateur['id'];
@@ -42,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="index.php">Accueil</a>
             <a href="index.php#courses">Cours</a>
             <a href="inscription.php">Inscription</a>
+            <a href="connexion.php" class="active">Connexion</a>
         </nav>
     </header>
     <section class="auth">
