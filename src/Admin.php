@@ -1,10 +1,49 @@
 <?php
 session_start();
 require "config";
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../connexion.php');
+    exit;
+}
+
+$message = '';
 
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $titre = trim($_POST['titre'] ?? '');
+    $description = trim($_POST['description_courte'] ?? '');
+    $formateur = trim($_POST['formateur'] ?? '');
 
+    if ($titre === '' || $description === '' || $formateur === '') {
+        $message = "Tous les champs sont obligatoires.";
+    } else {
+        $date = $_POST['etat'] === 'publie' ? date('Y-m-d') : null;
+
+        $req = $pdo->prepare(
+            "INSERT INTO courses
+             (titre, description_courte, formateur, categories_id, niveau, langue, heures, prix, etat, date_publication)
+             VALUES
+             (:titre, :description, :formateur, :categorie, :niveau, :langue, :heures, :prix, :etat, :date_pub)"
+        );
+
+        $req->execute([
+            'titre' => $titre,
+            'description' => $description,
+            'formateur' => $formateur,
+            'categorie' => $_POST['categories_id'],
+            'niveau' => $_POST['niveau'],
+            'langue' => $_POST['langue'],
+            'heures' => $_POST['heures'],
+            'prix' => $_POST['prix'],
+            'etat' => $_POST['etat'],
+            'date_pub' => $date
+        ]);
+
+        $message = "Cours ajouté avec succès.";
+    }
+}
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -74,6 +113,7 @@ require "config";
                 </select>
             </label>
             <button type="submit" class="full">Ajouter le cours</button>
+            <p><?= htmlspecialchars($message) ?></p>
         </form>
     </main>
 </body>
