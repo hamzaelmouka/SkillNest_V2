@@ -1,8 +1,8 @@
 <?php
 session_start();
 require "config";
-    $req = $pdo->query("SELECT * FROM categories");
-    $categories = $req->fetchAll(PDO::FETCH_ASSOC);
+$req = $pdo->query("SELECT * FROM categories");
+$categories = $req->fetchAll(PDO::FETCH_ASSOC);
 
 if (isset($_GET['categorie']) && $_GET['categorie'] != '') {
 
@@ -34,7 +34,7 @@ $cours = $req->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkillNest - Formation en ligne</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style/style.css">
 </head>
 
 <body>
@@ -82,7 +82,7 @@ $cours = $req->fetchAll(PDO::FETCH_ASSOC);
             <!-- Card 1 -->
             <?php foreach ($cours as $cour){ ?>
             <div class="card">
-                <div class="card-image">💻</div>
+                <div class="card-image">📚</div>
 
                 <div class="card-content">
                     <h3><?php echo $cour["titre"]; ?></h3>
@@ -94,7 +94,7 @@ $cours = $req->fetchAll(PDO::FETCH_ASSOC);
                     <div class="price"><?php 
                     if($cour["prix"]>0){
                         echo $cour["prix"]; 
-                        echo "DH";
+                        echo "  DH";
                     }else{
                        echo "Gratuit";
                     } ?>
@@ -102,6 +102,10 @@ $cours = $req->fetchAll(PDO::FETCH_ASSOC);
 
                     <a href="details.php?id=<?= $cour['id'] ?>" class="btn">
                         Voir le cours
+                    </a>
+                    
+                    <a href="details.php?id=<?= $cour['id'] ?>" class="btnn">
+                        M'inscrire a cours
                     </a>
                 </div>
             </div>

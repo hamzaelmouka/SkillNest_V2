@@ -13,7 +13,7 @@ try {
         $password
     );
 
-    echo "Database connected successfully!";
+    // echo "Database connected successfully!";
 
 } catch (PDOException $e) {
     echo "Connection failed: " . $e->getMessage();
